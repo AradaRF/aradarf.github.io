@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ricardo Ferreira — Senior Mobile Developer</title>
+<meta name="description" content="Senior Mobile Developer with 6+ years shipping iOS and Android apps across transport, ticketing, hospitality and digital innovation. Swift, Objective-C, Kotlin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F7F9;
+    --surface:#FFFFFF;
+    --ink:#0E2233;
+    --steel:#5B7085;
+    --line:#0019A8;        /* the route line — TfL blue */
+    --line-soft:#E3E7F7;
+    --stop-ring:#0019A8;
+    --hairline:#DDE5EA;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Source Sans 3',sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--line);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+  /* ---------- signage header ---------- */
+  header{
+    background:var(--ink);
+    color:#fff;
+    padding:48px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .platform-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:#9FB4C4;margin-bottom:22px;
+  }
+  .platform-eyebrow::before{
+    content:"";width:34px;height:2px;background:var(--line);
+  }
+  h1{
+    font-family:'Archivo',sans-serif;
+    font-weight:900;
+    font-size:clamp(44px,8vw,84px);
+    line-height:.98;
+    letter-spacing:-.02em;
+    text-transform:uppercase;
+  }
+  h1 .thin{font-weight:500;color:#9FB4C4}
+  .role-board{
+    margin-top:26px;
+    font-family:var(--mono);
+    font-size:clamp(14px,2.2vw,17px);
+    color:#E8EEF2;
+  }
+  .role-board .dest{color:#FFD166}
+  .header-meta{
+    display:flex;flex-wrap:wrap;gap:12px 28px;
+    margin:34px 0 0;
+    padding:20px 0 26px;
+    border-top:1px solid rgba(255,255,255,.14);
+    font-size:15px;color:#C6D3DC;
+  }
+  .header-meta a{color:#fff;text-decoration:none;border-bottom:1px solid var(--line)}
+  .header-meta a:hover{color:#FFD166;border-color:#FFD166}
+  .ticker{
+    background:var(--line);
+    color:#fff;
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:.05em;
+    padding:9px 0;
+    white-space:nowrap;
+    overflow:hidden;
+  }
+  .ticker span{display:inline-block;padding-left:100%;animation:ticker 38s linear infinite}
+  @keyframes ticker{to{transform:translateX(-100%)}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .ticker span{animation:none;padding-left:24px}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:44px 0}
+  .sec-label{
+    font-family:var(--mono);
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--line);
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:22px;
+  }
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--hairline)}
+  h2{
+    font-family:'Archivo',sans-serif;font-weight:800;
+    font-size:clamp(26px,4vw,36px);letter-spacing:-.01em;
+    margin-bottom:18px;
+  }
+  .lede{max-width:64ch;color:#33475A}
+  .lede strong{color:var(--ink)}
+
+  /* ---------- stat strip ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:1px;background:var(--hairline);
+    border:1px solid var(--hairline);
+    margin-top:40px;
+  }
+  .stat{background:var(--surface);padding:22px 20px}
+  .stat b{
+    display:block;font-family:'Archivo',sans-serif;font-weight:800;
+    font-size:30px;line-height:1;margin-bottom:6px;
+  }
+  .stat span{font-size:13.5px;color:var(--steel)}
+
+  /* ---------- route line (signature) ---------- */
+  .route{position:relative;margin-top:12px}
+  .route::before{
+    content:"";position:absolute;left:11px;top:8px;bottom:8px;
+    width:6px;background:var(--line);border-radius:3px;
+  }
+  .stop{
+    position:relative;
+    padding:0 0 40px 58px;
+  }
+  .stop:last-child{padding-bottom:6px}
+  .stop::before{ /* interchange circle */
+    content:"";position:absolute;left:0;top:4px;
+    width:22px;height:22px;border-radius:50%;
+    background:#fff;border:6px solid var(--stop-ring);
+    box-shadow:0 0 0 3px var(--bg);
+  }
+  .stop .when{
+    font-family:var(--mono);font-size:13px;color:var(--line);
+    letter-spacing:.06em;margin-bottom:4px;
+  }
+  .stop h3{
+    font-family:'Archivo',sans-serif;font-weight:800;font-size:21px;line-height:1.25;
+  }
+  .stop .org{color:var(--steel);font-weight:600;font-size:15.5px;margin:2px 0 10px}
+  .stop p{max-width:66ch;color:#33475A;margin-bottom:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tags i{
+    font-style:normal;font-family:var(--mono);font-size:12.5px;
+    background:var(--surface);border:1px solid var(--hairline);
+    padding:3px 9px;border-radius:3px;color:#33475A;
+  }
+  .tags i.hot{border-color:var(--line);background:var(--line-soft);color:#101E7A}
+
+  /* ---------- apps shipped ---------- */
+  .apps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .app-card{
+    background:var(--surface);border:1px solid var(--hairline);
+    padding:22px;display:flex;flex-direction:column;
+    border-top:4px solid var(--line);
+  }
+  .app-card h3{font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;line-height:1.3}
+  .app-card .operator{font-family:var(--mono);font-size:12px;color:var(--steel);margin:4px 0 10px;letter-spacing:.04em}
+  .app-card p{font-size:14.5px;color:#33475A;flex:1}
+  .app-card a{
+    margin-top:14px;align-self:flex-start;
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:13.5px;
+    color:var(--line);text-decoration:none;border-bottom:2px solid var(--line);
+    padding-bottom:1px;
+  }
+  .app-card a:hover{color:#101E7A;border-color:#101E7A}
+
+  /* ---------- skills ---------- */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .skill-card{background:var(--surface);border:1px solid var(--hairline);padding:24px}
+  .skill-card h3{
+    font-family:'Archivo',sans-serif;font-weight:800;font-size:16px;
+    text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;
+    padding-bottom:10px;border-bottom:3px solid var(--line);display:inline-block;
+  }
+  .skill-card ul{list-style:none;font-size:15px;color:#33475A}
+  .skill-card li{padding:5px 0;border-bottom:1px dashed #EAF0F3}
+  .skill-card li:last-child{border-bottom:none}
+  .skill-card li b{color:var(--ink);font-weight:600}
+
+  /* ---------- education / footer ---------- */
+  .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .edu-card{background:var(--surface);border:1px solid var(--hairline);padding:24px}
+  .edu-card .when{font-family:var(--mono);font-size:13px;color:var(--line);margin-bottom:6px}
+  .edu-card h3{font-family:'Archivo',sans-serif;font-size:18px;font-weight:800}
+  .edu-card p{color:var(--steel);font-size:15px;margin-top:4px}
+
+  footer{
+    background:var(--ink);color:#C6D3DC;
+    padding:48px 0;margin-top:16px;
+  }
+  footer h2{color:#fff}
+  .contact-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+  .btn{
+    display:inline-block;text-decoration:none;
+    font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;
+    padding:13px 26px;border:2px solid var(--line);
+    color:#fff;background:var(--line);
+    transition:transform .12s ease;
+  }
+  .btn.ghost{background:transparent;color:#fff}
+  .btn:hover{transform:translateY(-2px)}
+  .fineprint{margin-top:44px;font-family:var(--mono);font-size:12px;color:#7E93A5}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="platform-eyebrow">Senior Mobile Developer · iOS &amp; Android</div>
+    <h1>Ricardo<br>Ferreira<span class="thin">.</span></h1>
+    <div class="header-meta">
+      <span>📍 Porto, Portugal</span>
+      <span>✉️ <a href="mailto:mnp.mdl@gmail.com">mnp.mdl@gmail.com</a></span>
+      <span>📞 <a href="tel:+351911166126">+351 911 166 126</a></span>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <span>SWIFT · OBJECTIVE-C · KOTLIN · JAVA · SWIFTUI · UIKIT · COMBINE · COREDATA · MAPKIT · CRYPTOKIT · SWIFT 6 CONCURRENCY · ONNX RUNTIME · SPM · COCOAPODS · GITLAB CI · FIREBASE · BRAZE · XCTEST · XCUITEST · 3D SECURE · TESTFLIGHT · APP STORE · PLAY STORE ·&nbsp;</span>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label">About</div>
+    <p class="lede">
+      I'm a Senior Mobile Developer who has spent his career on apps where reliability isn't optional —
+      <strong>transport ticketing, payments, hospitality ordering, and on-device machine learning</strong>.
+      My core is Swift and Objective-C, but I'm genuinely cross-platform: two years of production Kotlin,
+      shipping major Android releases in parallel with iOS. Beyond features, I care about how software gets built —
+      CI pipelines, automated testing at every scope, code-quality gates, mentoring, and hiring.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>6+</b><span>years of commercial mobile development</span></div>
+      <div class="stat"><b>20+</b><span>apps shipped &amp; maintained on App Store and Play Store</span></div>
+      <div class="stat"><b>2</b><span>platforms — production iOS and Android</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-label">The Journey — Experience</div>
+    <div class="route">
+
+      <div class="stop">
+        <div class="when">FEB 2026 — JUL 2026</div>
+        <h3>iOS Developer — Digital Innovation</h3>
+        <div class="org">INCM (Imprensa Nacional-Casa da Moeda) · UniqueMark</div>
+        <p>Digital innovation projects and prototypes for market integration — including a scanner framework running on-device machine learning models to detect microscopic laser marks on precious-metal jewellery. Heavy image transformation work with Swift 6 strict concurrency, plus building the team's CI quality infrastructure.</p>
+        <div class="tags">
+          <i class="hot">Swift 6</i><i class="hot">ONNX Runtime</i><i>Concurrency / Actors</i><i>Core Image</i><i>SPM</i><i>GitLab CI components</i><i>Pre-commit</i><i>SwiftLint</i><i>SwiftFormat</i><i>Semgrep</i>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="when">OCT 2025 — FEB 2026</div>
+        <h3>Mobile Developer (Consultant)</h3>
+        <div class="org">Growin / Hitachi Digital Services · Mitchells &amp; Butlers app portfolio</div>
+        <p>Solved booking and ordering challenges across the full pub &amp; restaurant app estate of one of the UK's largest hospitality groups. Owned estimation, development, and deployment on both iOS and Android, building new screens in SwiftUI while maintaining the established UIKit codebase. Worked directly with client designers, backend engineers, and product owners — and helped recruit the next mobile developer.</p>
+        <div class="tags">
+          <i class="hot">Swift</i><i class="hot">SwiftUI</i><i class="hot">Kotlin</i><i>Objective-C</i><i>Java</i><i>Koin</i><i>Firebase Analytics &amp; Crashlytics</i><i>Braze</i><i>Adobe Experience Manager</i><i>Azure DevOps</i><i>WKWebView auth</i>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="when">JAN 2020 — JUN 2025</div>
+        <h3>iOS &amp; Android Developer</h3>
+        <div class="org">Corethree Ltd / Trapeze Group UK · Oxford Tube, Get Me There, TfE M-Tickets, Intalink, Aircoach, Translink mLink, TfL Santander Cycles, Keolis</div>
+        <p>Five and a half years owning the full lifecycle of high-traffic ticketing apps used daily across the UK &amp; Ireland. Went deep on payments (NMI, Netcetera 3-D Secure), security (certificate pinning with TrustKit, CryptoKit), offline tickets with CoreData, journey planners with MapKit, and reactive UIs with SwiftUI and Combine — introducing SwiftUI for newer features while keeping the UIKit foundations rock-solid. Android developer from Nov 2021 to May 2023, delivering two major Santander Cycles projects on both platforms. Active in hiring for the mobile team.</p>
+        <div class="tags">
+          <i class="hot">Swift</i><i class="hot">SwiftUI</i><i class="hot">Objective-C</i><i class="hot">Kotlin</i><i>Combine</i><i>CoreData</i><i>MapKit</i><i>TrustKit</i><i>CryptoKit</i><i>Netcetera 3DS</i><i>NMI</i><i>Amplify + Cognito</i><i>Firebase</i><i>TestFlight / App Center</i><i>Scrum &amp; Kanban</i>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="when">MAY 2019 — JAN 2020</div>
+        <h3>iOS Developer (Contractor)</h3>
+        <div class="org">The App Experts → Corethree Ltd · Oxford Tube, TfE M-Tickets, Get Me There, Intalink, Aircoach</div>
+        <p>Hired to modernise payments across the ticketing portfolio following the introduction of the 3DS2 protocol — integrating Braintree 3-D Secure and Drop-In UI for stronger fraud prevention and smoother checkout. Contributed to planning and development of the Coretickets white-label product.</p>
+        <div class="tags">
+          <i class="hot">Braintree 3DS2</i><i>Braintree Drop-In UI</i><i>White-label architecture</i><i>Swift</i><i>Objective-C</i>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <div class="sec-label">Apps I've Shipped</div>
+    <div class="apps-grid">
+
+      <div class="app-card">
+        <h3>Santander Cycles</h3>
+        <div class="operator">TRANSPORT FOR LONDON</div>
+        <p>London's official bike-hire app. Delivered two major projects on both iOS and Android, including bike release codes, docking-station maps, and journey history.</p>
+      </div>
+
+      <div class="app-card">
+        <h3>Oxford Tube</h3>
+        <div class="operator">STAGECOACH — OXFORD ⇄ LONDON</div>
+        <p>Plan, track, and buy — live coach tracking, journey planning, and mobile tickets for the Oxford–London express coach service.</p>
+      </div>
+
+      <div class="app-card">
+        <h3>Translink mLink</h3>
+        <div class="operator">TRANSLINK — NORTHERN IRELAND</div>
+        <p>Mobile ticketing for NI Railways, Metro, Glider, and Goldline services — including an NMI-hosted payment integration and ticket wallet.</p>
+      </div>
+
+      <div class="app-card">
+        <h3>get me there</h3>
+        <div class="operator">TRANSPORT FOR GREATER MANCHESTER</div>
+        <p>Travelcard purchasing for Greater Manchester's Metrolink tram network, with secure stored payments and in-app ticket display.</p>
+      </div>
+
+      <div class="app-card">
+        <h3>TfE M-Tickets</h3>
+        <div class="operator">TRANSPORT FOR EDINBURGH</div>
+        <p>Mobile tickets across Lothian Buses, Airlink, and Edinburgh Trams — one of the UK's busiest municipal m-ticketing apps.</p>
+      </div>
+
+      <div class="app-card">
+        <h3>Aircoach</h3>
+        <div class="operator">FIRSTGROUP — IRELAND</div>
+        <p>Ticketing and journey planning for Ireland's airport coach services connecting Dublin, Cork, Belfast, and Derry.</p>
+      </div>
+
+      <div class="app-card">
+        <h3>Intalink M-Tickets</h3>
+        <div class="operator">HERTFORDSHIRE COUNTY COUNCIL</div>
+        <p>QR-based mobile ticketing across Hertfordshire's multi-operator bus network — buy in advance, activate on boarding.</p>
+      </div>
+
+      <div class="app-card">
+        <h3>Keolis</h3>
+        <div class="operator">PUBLIC TRANSPORT OPERATOR</div>
+        <p>Mobile ticketing solutions for Keolis-operated transport networks, built on Corethree's white-label ticketing platform.</p>
+      </div>
+
+      <div class="app-card">
+        <h3>Mitchells &amp; Butlers</h3>
+        <div class="operator">UK PUBS &amp; RESTAURANTS — FULL PORTFOLIO</div>
+        <p>Booking and ordering features across the app portfolio of one of the UK's largest hospitality groups, shipped on both iOS and Android.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-label">Toolkit</div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>Languages &amp; Platforms</h3>
+        <ul>
+          <li><b>Swift</b> (incl. Swift 6 strict concurrency)</li>
+          <li><b>Objective-C</b></li>
+          <li><b>Kotlin &amp; Java</b> — production Android</li>
+          <li>SwiftUI · UIKit · Combine</li>
+          <li>Flutter &amp; Angular — working familiarity</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Payments &amp; Security</h3>
+        <ul>
+          <li>Braintree &amp; Netcetera <b>3-D Secure</b></li>
+          <li>NMI hosted payments</li>
+          <li>Certificate pinning — TrustKit</li>
+          <li>CryptoKit · Keychain · TouchID</li>
+          <li>Amplify + Cognito authentication</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Quality &amp; Delivery</h3>
+        <ul>
+          <li>XCTest · XCUITest — unit, integration, UI</li>
+          <li><b>GitLab CI</b> pipelines &amp; components</li>
+          <li>Pre-commit: SwiftLint, SwiftFormat, Semgrep</li>
+          <li>SPM · CocoaPods (incl. migrations)</li>
+          <li>App Store &amp; Play Store releases · TestFlight</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Frameworks &amp; Data</h3>
+        <ul>
+          <li>CoreData — offline-first ticketing</li>
+          <li>MapKit — journey planners</li>
+          <li>Core Image · AVFoundation · <b>ONNX Runtime</b></li>
+          <li>URLSession · REST · WebSockets</li>
+          <li>Firebase · Braze · Urban Airship</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-label">Education</div>
+    <div class="edu">
+      <div class="edu-card">
+        <div class="when">2015 — 2018</div>
+        <h3>BSc, Management Informatics</h3>
+        <p>Instituto Politécnico de Bragança, Portugal</p>
+      </div>
+      <div class="edu-card">
+        <div class="when">2014 — 2015</div>
+        <h3>Diploma, Accounting &amp; Management</h3>
+        <p>Instituto Politécnico de Bragança, Portugal</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="sec-label" style="color:#FFD166">Next stop</div>
+    <h2>Let's build something reliable.</h2>
+    <p style="max-width:60ch">Open to iOS and cross-platform mobile roles — consulting or in-house, hybrid or remote. Based in Porto, fluent in English, used to working with international teams.</p>
+    <div class="contact-row">
+      <a class="btn" href="mailto:mnp.mdl@gmail.com">Email me</a>
+      <a class="btn ghost" href="tel:+351911166126">+351 911 166 126</a>
+    </div>
+    <div class="fineprint">RICARDO FERREIRA · SENIOR MOBILE DEVELOPER · PORTO, PT</div>
+  </div>
+</footer>
+
+</body>
+</html>
